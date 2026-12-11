@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-const KEY = "41f02873";
+const KEY = process.env.REACT_APP_OMDB_API_KEY || "41f02873";
 
 export function useMovies(query) {
   const [movies, setMovies] = useState([]);
@@ -19,7 +19,7 @@ export function useMovies(query) {
           setError("");
 
           const res = await fetch(
-            `http://www.omdbapi.com/?apikey=${KEY}&s=${query}`,
+            `https://www.omdbapi.com/?apikey=${KEY}&s=${query}`,
             { signal: controller.signal }
           );
 

@@ -45,6 +45,7 @@ A React web application for searching movies, viewing detailed information, rati
 ```text
 UsePopcorn/
 ├── public/
+│   ├── _redirects               # SPA fallback rule for Netlify
 │   ├── favicon.ico
 │   ├── index.html
 │   ├── logo192.png
@@ -61,6 +62,7 @@ UsePopcorn/
 │   ├── useKey.js                # Custom hook for keyboard event listeners
 │   ├── useLocalStorageState.js  # Custom hook for localStorage persistence
 │   └── useMovies.js             # Custom hook for fetching OMDb search results
+├── netlify.toml                 # Netlify build and redirect configuration
 ├── package.json
 ├── package-lock.json
 └── README.md
@@ -120,6 +122,26 @@ UsePopcorn/
 
 ---
 
+## Deployment (Netlify)
+
+This repository is pre-configured for Netlify via [`netlify.toml`](netlify.toml) and [`public/_redirects`](public/_redirects):
+
+- **Build command**: `npm run build`
+- **Publish directory**: `build`
+- **SPA redirect**: `/* /index.html 200`
+
+### Ways to Host Manually on Netlify
+
+1. **Git Continuous Deployment**: Import this GitHub repository in the Netlify dashboard—build settings are loaded automatically from `netlify.toml`.
+2. **Netlify Drop (Drag & Drop)**: Run `npm run build` locally, then drag the generated `build/` folder onto [app.netlify.com/drop](https://app.netlify.com/drop).
+3. **Netlify CLI**:
+   ```bash
+   npm run build
+   netlify deploy --prod --dir=build
+   ```
+
+---
+
 ## API Configuration
 
-Movie search and detail requests use the OMDb API key (`KEY`) defined in `src/useMovies.js` and `src/App.js`. If the default key reaches its daily request limit, generate a free API key from [OMDb API](https://www.omdbapi.com/apikey.aspx) and update `KEY` in both files.
+Movie search and detail requests use HTTPS (`https://www.omdbapi.com/`) with `REACT_APP_OMDB_API_KEY` (falling back to the default demo key in `src/useMovies.js` and `src/App.js`). To use your own key on Netlify, set `REACT_APP_OMDB_API_KEY` in **Site configuration → Environment variables** and trigger a redeploy.
